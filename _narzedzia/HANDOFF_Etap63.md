@@ -23,3 +23,7 @@
 ## Do zrobienia później
 - Po 6 stycznia wystrój świąteczny wyłącza się sam (XMAS); można testować `?xmas=0` / `?xmas=1`.
 - Kolejne koty: nowa strona = 12 kotów (85–96) generatorem kawaii.
+
+## Etap 63b (30.11.2026)
+- Strona 73–84 to teraz **świąteczne postacie, nie koty** (styl chibi, różne rozmiary): Elfik, Mikołaj, Renifer, Bałwanek, Pierniczek, Pingwinek, Aniołek, Miś Polarny, Mikołajowa, Dziadek (do orzechów), Lisek (polarny), Choinka. Stałe imiona (FIXED_NAMES), 6 dodatków + forma specjalna każda. Generator: `_narzedzia/chibi.py` → `cats73.json` → `patch63c.py`.
+- Wszystkie minigry świąteczne (gdy XMAS): menu „Świąteczne minigry”, Memory „Świąteczne pary” (🎅🦌⛄🎁🎄🍪), Labirynt do prezentu wśród ośnieżonych choinek, „Ciachanie słodyczy” nocą w śniegu, Taniec z dzwoneczkami, Śnieżne Bańki, świąteczny gabinet weterynarza; wszędzie padający śnieg (`xSnowFx`).
