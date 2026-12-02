@@ -31,3 +31,7 @@
 ## Etap 63c (02.12.2026) – kalendarz z niespodziankami
 - `ADV_PLAN`: 2 Elfik, 3 tęczowa skrzynka, 4 czapki Mikołaja dla wszystkich kotków (na cały dzień, `cc_xhats`), 5 Pingwinek, 6 Mikołaj (+100💎), 7 kula, 8 Bałwanek, 9 deszcz prezentów, 10 Pierniczek, 11 czapki, 12 Renifer, 13 tęczowa, 14 Aniołek, 15 deszcz, 16 Miś Polarny, 17 kula, 18 Lisek, 19 czapki, 20 Mikołajowa, 21 deszcz, 22 Dziadek, 23 tęczowa, 24 Choinka (+150💎, parada wszystkich gości).
 - Goście (postacie 73–84) nie trafiają na drapak ani do albumu: przychodzą co ~35–70 s, chodzą po podłodze, stuknięcie = tekst + 3💎. Zapis w `cc_advent_2026` (localStorage). Każde okienko daje też 30💎.
+
+## Etap 63d (02.12.2026) – elfik jak laleczka Lei
+- Zamiast emoji-elfa: rysowany elfik z filcu (zielony strój, biały kołnierz i rękawiczki, czapka z pomponem, brązowe włoski, niebieskie oczy) – tekstury `xElfDoll` + `xElfArm` (machająca rączka).
+- Pojawia się co 50–100 s przy lewej/prawej krawędzi, macha; dotknięty macha, podskakuje, serduszka i dymek: najpierw „Hej kochana Leia! 💚”, potem „Kocham Cię! ❤️”, dalej losowo (ELF_LINES). Pierwsze dotknięcie w wizycie = +5💎. Odchodzi z „Pa pa, Leia! 👋”.
