@@ -27,3 +27,7 @@
 ## Etap 63b (30.11.2026)
 - Strona 73–84 to teraz **świąteczne postacie, nie koty** (styl chibi, różne rozmiary): Elfik, Mikołaj, Renifer, Bałwanek, Pierniczek, Pingwinek, Aniołek, Miś Polarny, Mikołajowa, Dziadek (do orzechów), Lisek (polarny), Choinka. Stałe imiona (FIXED_NAMES), 6 dodatków + forma specjalna każda. Generator: `_narzedzia/chibi.py` → `cats73.json` → `patch63c.py`.
 - Wszystkie minigry świąteczne (gdy XMAS): menu „Świąteczne minigry”, Memory „Świąteczne pary” (🎅🦌⛄🎁🎄🍪), Labirynt do prezentu wśród ośnieżonych choinek, „Ciachanie słodyczy” nocą w śniegu, Taniec z dzwoneczkami, Śnieżne Bańki, świąteczny gabinet weterynarza; wszędzie padający śnieg (`xSnowFx`).
+
+## Etap 63c (02.12.2026) – kalendarz z niespodziankami
+- `ADV_PLAN`: 2 Elfik, 3 tęczowa skrzynka, 4 czapki Mikołaja dla wszystkich kotków (na cały dzień, `cc_xhats`), 5 Pingwinek, 6 Mikołaj (+100💎), 7 kula, 8 Bałwanek, 9 deszcz prezentów, 10 Pierniczek, 11 czapki, 12 Renifer, 13 tęczowa, 14 Aniołek, 15 deszcz, 16 Miś Polarny, 17 kula, 18 Lisek, 19 czapki, 20 Mikołajowa, 21 deszcz, 22 Dziadek, 23 tęczowa, 24 Choinka (+150💎, parada wszystkich gości).
+- Goście (postacie 73–84) nie trafiają na drapak ani do albumu: przychodzą co ~35–70 s, chodzą po podłodze, stuknięcie = tekst + 3💎. Zapis w `cc_advent_2026` (localStorage). Każde okienko daje też 30💎.
