@@ -35,3 +35,4 @@
 ## Etap 63d (02.12.2026) – elfik jak laleczka Lei
 - Zamiast emoji-elfa: rysowany elfik z filcu (zielony strój, biały kołnierz i rękawiczki, czapka z pomponem, brązowe włoski, niebieskie oczy) – tekstury `xElfDoll` + `xElfArm` (machająca rączka).
 - Pojawia się co 50–100 s przy lewej/prawej krawędzi, macha; dotknięty macha, podskakuje, serduszka i dymek: najpierw „Hej kochana Leia! 💚”, potem „Kocham Cię! ❤️”, dalej losowo (ELF_LINES). Pierwsze dotknięcie w wizycie = +5💎. Odchodzi z „Pa pa, Leia! 👋”.
+- 63e: elfik przerysowany wg rysunku od taty (wysoka czapka z pomponem, kołnierz w gwiazdę, długie nogi); generator `_narzedzia/elf2.py`.
