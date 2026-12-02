@@ -2702,9 +2702,11 @@
     [[150, 0xff5a9a], [570, 0x3a9bff]].forEach(function (q) { mAdd(s.add.image(q[0], 330, 'fxGlow').setBlendMode(Phaser.BlendModes.ADD).setTint(q[1]).setAlpha(0.35).setScale(3.4, 5), 1002); });
     m.spot = mAdd(s.add.image(GW / 2, 520, 'fxGlow').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffe9a8).setAlpha(0.55).setScale(3), 1002);
     mAdd(s.add.ellipse(GW / 2, 700, 420, 70, 0x4a2f7a), 1002);
-    mAdd(txt(s, 330, 130, XMAS ? 'Świąteczny taniec!' : 'Koci taniec!', XMAS ? 46 : 54, '#ffffff', XMAS ? '#c8203a' : '#b36bff'), 1011); if (XMAS) { xmasTextures(s); mAdd(s.add.particles(0, 0, 'xFlake', { x: { min: 0, max: GW }, y: -10, speedY: { min: 40, max: 90 }, speedX: { min: -15, max: 15 }, lifespan: 16000, scale: { min: 0.3, max: 0.8 }, frequency: 160 }), 1003); } mAdd(txt(s, GW / 2, 205, 'Stuknij, gdy łapka jest w kółku!', 28, '#e9dcff'), 1011);
-    m.cnt = mAdd(txt(s, GW / 2, 262, '🐾 0', 34, '#ffe14d', '#a86b00'), 1011);
-    var cat = m.cat = buildCat(s, pick ? pick.l : 1, { anim: true, secret: pick ? pick.sec : undefined }); cat.outer.setPosition(GW / 2, 690).setScale(1.25); mAdd(cat.outer, 1005);
+    mAdd(txt(s, 330, 130, XMAS ? 'Świąteczny taniec!' : 'Koci taniec!', XMAS ? 46 : 54, '#ffffff', XMAS ? '#c8203a' : '#b36bff'), 1011); if (XMAS) { xmasTextures(s); mAdd(s.add.particles(0, 0, 'xFlake', { x: { min: 0, max: GW }, y: -10, speedY: { min: 40, max: 90 }, speedX: { min: -15, max: 15 }, lifespan: 16000, scale: { min: 0.3, max: 0.8 }, frequency: 160 }), 1003); } mAdd(txt(s, GW / 2, 205, XMAS ? 'Stuknij, gdy dzwoneczek jest w kółku!' : 'Stuknij, gdy łapka jest w kółku!', 28, '#e9dcff'), 1011);
+    m.cnt = mAdd(txt(s, GW / 2, 262, XMAS ? '🔔 0' : '🐾 0', 34, '#ffe14d', '#a86b00'), 1011);
+    if (XMAS) { speak('Świąteczny taniec! Stukaj, gdy dzwoneczek jest w kółku!'); var tg2 = mAdd(s.add.graphics(), 1002); [[70, 760], [650, 760]].forEach(function (q) { var x = q[0], y = q[1]; tg2.fillStyle(0x1f7a3a, 1).fillTriangle(x - 60, y, x + 60, y, x, y - 110).fillTriangle(x - 48, y - 70, x + 48, y - 70, x, y - 170).fillTriangle(x - 34, y - 135, x + 34, y - 135, x, y - 220); tg2.fillStyle(0x7a4a2c, 1).fillRect(x - 10, y, 20, 24); [[-30, -20, 0xff4a5a], [26, -40, 0xffd23f], [-14, -96, 0x3fa7ff], [16, -150, 0xff8fd0]].forEach(function (b) { tg2.fillStyle(b[2], 1).fillCircle(x + b[0], y + b[1], 8); }); mAdd(txt(s, x, y - 236, '⭐', 40), 1002); });
+      var db = []; for (var bk = 0; bk < 16; bk++) db.push(mAdd(s.add.ellipse(22 + bk * 45.5, 30 + Math.sin(bk / 2) * 10, 14, 20, [0xff4a5a, 0xffd23f, 0x3ecf6b, 0x3fa7ff, 0xff8fd0][bk % 5]), 1003)); s.tweens.add({ targets: db, alpha: { from: 1, to: 0.3 }, duration: 520, yoyo: true, repeat: -1, delay: function (t, k, v, i) { return (i % 3) * 260; } }); }
+    var cat = m.cat = buildCat(s, pick ? pick.l : 1, { anim: true, secret: pick ? pick.sec : undefined }); cat.outer.setPosition(GW / 2, 690).setScale(1.25); mAdd(cat.outer, 1005); xHatOn(cat);
     var lane = mAdd(s.add.graphics(), 1003); lane.fillStyle(0x3d2a66, 1).fillRoundedRect(-20, DN_RY - 62, GW + 40, 124, 62);
     m.ring = mAdd(s.add.circle(DN_RX, DN_RY, 64, 0xffffff, 0.12).setStrokeStyle(9, 0xffffff), 1004);
     m.fb = mAdd(txt(s, DN_RX, DN_RY - 120, '', 46, '#ffffff', '#ff5a9a').setAlpha(0), 1012);
@@ -2743,7 +2745,7 @@
   function danceWin(m) {
     var s = m.s; m.done = true; confetti(s); sfx('level'); var stars = m.hits >= m.total * 0.85 ? 3 : (m.hits >= m.total * 0.55 ? 2 : 1);
     if (m.cat.outer.scene) m.cat.hopper.setPosition(0, FEET).setScale(1).setAngle(0);
-    var t = mAdd(txt(s, GW / 2, 330, 'Brawo, Leia!', 80, '#ffffff', '#e0529c'), 1015).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    var t = mAdd(txt(s, GW / 2, 330, brawo(), 80, '#ffffff', '#e0529c'), 1015).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 840, ['⭐', '⭐⭐', '⭐⭐⭐'][stars - 1], 70, '#ffe14d'), 1015); mAdd(txt(s, GW / 2, 905, 'Trafione łapki: ' + m.hits + ' z ' + m.total, 30, '#e9dcff'), 1015);
     mAdd(txt(s, GW / 2, 1010, '+' + DANCE_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1015);
     s.time.delayedCall(2800, function () { if (DN !== m) return; danceCleanup(); gems += DANCE_GEMS; flyGems(s, GW / 2, 600, DANCE_GEMS, DANCE_GEMS); updateHUD(); saveGame(); });
@@ -3141,12 +3143,12 @@
         bubble = s.add.container(bx, by, [g, t]).setDepth(17).setScale(0); s.tweens.add({ targets: bubble, scale: 1, duration: 300, ease: 'Back.easeOut' });
         var b0 = bubble; s.time.delayedCall(3200, function () { if (b0.scene) s.tweens.add({ targets: b0, alpha: 0, duration: 300, onComplete: function () { b0.destroy(); } }); });
       }
-      function goAway() { if (leaving) return; leaving = true; wave(2); say('Pa pa, Leia! 👋'); s.time.delayedCall(1300, function () { s.tweens.add({ targets: e, x: left ? -170 : GW + 170, duration: 450, ease: 'Back.easeIn', onComplete: function () { e.destroy(); elfLater(); } }); }); }
+      function goAway() { if (leaving) return; leaving = true; wave(2); say('Pa pa, Leia! 👋'); if (gave && !modalObjs.length) speak('Pa pa, Leia!', 1.6); s.time.delayedCall(1300, function () { s.tweens.add({ targets: e, x: left ? -170 : GW + 170, duration: 450, ease: 'Back.easeIn', onComplete: function () { e.destroy(); elfLater(); } }); }); }
       function keep(ms) { if (stay) stay.remove(false); stay = s.time.delayedCall(ms, goAway); }
       sfx('mew'); s.tweens.add({ targets: e, x: left ? 80 : GW - 80, duration: 600, ease: 'Back.easeOut', onComplete: function () { wave(3); } });
       s.tweens.add({ targets: bd, angle: { from: -3, to: 3 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
       keep(15000);
-      e.on('pointerup', function () { if (leaving || modalObjs.length) return; sfx('twinkle'); wave(5); say(elfLine()); keep(9000);
+      e.on('pointerup', function () { if (leaving || modalObjs.length) return; sfx('twinkle'); wave(5); var ln = elfLine(); say(ln); speak(ln, 1.6, 0.95); keep(9000);
         s.tweens.add({ targets: e, y: y0 - 24, duration: 160, yoyo: true, ease: 'Sine.easeOut' });
         for (var q = 0; q < 4; q++) floatText(s, e.x + dir * R(-30, 60), y0 - R(150, 250), ['❤️', '💚', '✨', '💖'][q], '#ffffff', '#ffffff', R(28, 40), 1200);
         if (!gave) { gave = true; gems += 5; flyGems(s, e.x, y0 - 120, 5, 5); updateHUD(); saveGame(); } });
@@ -3160,7 +3162,7 @@
     function visit(L, xStart, xStop, delay) {
       var _q = H.cat; H.cat = 'ui'; var c = guestCat(s, L, 0.95); H.cat = _q; var left = xStart < 0, y = 960; c.outer.setPosition(xStart, y).setDepth(28); c.outer.scaleX *= left ? 1 : -1;
       var hop = s.tweens.add({ targets: c.hopper, y: -18, duration: 220, yoyo: true, repeat: -1 }), tapped = false;
-      c.outer.setSize(200, 400); c.outer.setInteractive(); c.outer.on('pointerup', function () { if (modalObjs.length) return; sfx('pop'); s.tweens.add({ targets: c.inner, scaleY: c.inner.scaleY * 1.15, duration: 120, yoyo: true }); floatText(s, c.outer.x, y - 190, GUEST[L][1], '#ffffff', '#c8203a', 30, 1600); if (!tapped) { tapped = true; gems += 3; flyGems(s, c.outer.x, y - 100, 3, 3); updateHUD(); saveGame(); } });
+      c.outer.setSize(200, 400); c.outer.setInteractive(); c.outer.on('pointerup', function () { if (modalObjs.length) return; sfx('pop'); s.tweens.add({ targets: c.inner, scaleY: c.inner.scaleY * 1.15, duration: 120, yoyo: true }); floatText(s, c.outer.x, y - 190, GUEST[L][1], '#ffffff', '#c8203a', 30, 1600); speak(GUEST[L][1], gPitch(L)); if (!tapped) { tapped = true; gems += 3; flyGems(s, c.outer.x, y - 100, 3, 3); updateHUD(); saveGame(); } });
       s.tweens.add({ targets: c.outer, x: xStop, delay: delay || 0, duration: Math.abs(xStop - xStart) * 7, onComplete: function () {
         hop.pause(); c.hopper.y = 0; if (!c.outer.scene) return; floatText(s, xStop, y - 190, GUEST[L][1], '#ffffff', '#2f8f4e', 30, 1800);
         s.time.delayedCall(4200, function () { if (!c.outer.scene) return; hop.resume(); c.outer.scaleX *= -1; var xe = left ? 820 : -100;
@@ -3193,13 +3195,14 @@
   function advGuests() { var st = advState(), out = []; Object.keys(st).forEach(function (n) { var k = advKind(+n, st); if (/^g\d+$/.test(k)) out.push(+k.slice(1)); }); return out.sort(); }
   function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function hatsOn() { try { return localStorage.getItem('cc_xhats') === todayKey(); } catch (e) { return false; } }
+  function gPitch(L) { return L === 74 ? 0.75 : (L === 82 || L === 80 ? 0.9 : (L === 81 ? 1.15 : 1.45)); }
   function guestCat(s, L, scale) {   // gość = postać świąteczna (nie trafia na drapak ani do albumu), zawsze ze wszystkimi dodatkami
     var c = buildCat(s, L, { anim: true, secret: false }); c.acc.forEach(function (a) { a.setVisible(true).setScale(a.base); }); c.outer.setScale(scale || 1); return c;
   }
   function openAdvent(s) {
     if (modalObjs.length) return; overlay(s); var st = advState(), av = adventAvail();
     var g = mAdd(s.add.graphics(), 1001); g.fillStyle(0x1c4a2c, 1).fillRoundedRect(40, 170, 640, 960, 40); g.lineStyle(10, 0xffd23f, 1).strokeRoundedRect(40, 170, 640, 960, 40);
-    mAdd(txt(s, GW / 2, 230, '🎄 Kalendarz adwentowy 🎄', 40, '#ffffff', '#c8203a'), 1002);
+    mAdd(txt(s, GW / 2, 230, '🎄 Kalendarz adwentowy 🎄', 40, '#ffffff', '#c8203a'), 1002); speak(av.length ? 'Kalendarz adwentowy! Otwórz świecące okienko!' : 'Kalendarz adwentowy! Jutro kolejna niespodzianka!');
     var _d = new Date(), _pre = _d.getMonth() === 10; mAdd(txt(s, GW / 2, 280, _pre ? 'Pierwsze okienko: wtorek, 1 grudnia!' : 'Codziennie w grudniu nowa niespodzianka!', 24, '#fff3a8'), 1002);
     var gs = advGuests(); mAdd(txt(s, GW / 2, 1075, gs.length ? 'Goście: ' + gs.map(function (l) { return GUEST[l][0]; }).join(' ') : 'W okienkach czekają świąteczni goście!', 28, '#ffffff'), 1002);
     var cols2 = [0xe8323c, 0x2f9a4a, 0x3fa7ff, 0xffb02e, 0xb36bff];
@@ -3237,7 +3240,7 @@
     for (var k = 0; k < 14; k++) { var st0 = mAdd(txt(s, Phaser.Math.Between(60, 660), Phaser.Math.Between(200, 1100), '✨', Phaser.Math.Between(22, 40)), 1001); s.tweens.add({ targets: st0, alpha: 0.2, duration: Phaser.Math.Between(500, 1100), yoyo: true, repeat: -1 }); }
     var title = mAdd(txt(s, GW / 2, 250, 'Świąteczny gość!', 60, '#ffffff', '#c8203a'), 1003);
     var box = mAdd(s.add.image(GW / 2, 760, 'crate'), 1004); box.setScale(240 / box.width);
-    var hint = mAdd(txt(s, GW / 2, 980, 'Stuknij prezent!', 36, '#fff3a8', '#3a1a6a'), 1004); s.tweens.add({ targets: hint, alpha: 0.4, duration: 500, yoyo: true, repeat: -1 });
+    var hint = mAdd(txt(s, GW / 2, 980, 'Stuknij prezent!', 36, '#fff3a8', '#3a1a6a'), 1004); speak('Świąteczny gość! Stuknij prezent trzy razy!'); s.tweens.add({ targets: hint, alpha: 0.4, duration: 500, yoyo: true, repeat: -1 });
     var taps = 0, done = false; box.setInteractive();
     s.tweens.add({ targets: box, angle: { from: -4, to: 4 }, duration: 160, yoyo: true, repeat: -1 });
     function burst() {
@@ -3247,16 +3250,16 @@
       s.tweens.add({ targets: c.outer, scale: 2.6, duration: 650, ease: 'Back.easeOut' });
       s.tweens.add({ targets: c.hopper, y: -40, duration: 300, yoyo: true, repeat: 2, delay: 650, ease: 'Sine.easeOut' });
       title.setText(name + '!'); title.setFontSize(64); mAdd(txt(s, GW / 2, 330, 'przychodzi w gości!', 40, '#fff3a8', '#3a1a6a'), 1003);
-      var line = mAdd(txt(s, GW / 2, 990, GUEST[L][1], 34, '#ffffff', '#2f8f4e'), 1006).setScale(0); s.tweens.add({ targets: line, scale: 1, delay: 700, duration: 400, ease: 'Back.easeOut' });
+      var line = mAdd(txt(s, GW / 2, 990, GUEST[L][1], 34, '#ffffff', '#2f8f4e'), 1006).setScale(0); s.time.delayedCall(500, function () { speak(name + ' przychodzi w gości! ' + GUEST[L][1], gPitch(L)); }); s.tweens.add({ targets: line, scale: 1, delay: 700, duration: 400, ease: 'Back.easeOut' });
       mAdd(txt(s, GW / 2, 1050, finale ? 'Wszyscy goście przyjdą na Wigilię! 🎄' : 'Będzie odwiedzać Twój pokój! 🎄', 28, '#fff3a8'), 1006);
-      c.outer.setSize(220, 420); c.outer.setInteractive(); c.outer.on('pointerup', function () { sfx('pop'); s.tweens.add({ targets: c.hopper, y: -50, duration: 220, yoyo: true }); line.setText(GUEST[L][1]); });
+      c.outer.setSize(220, 420); c.outer.setInteractive(); c.outer.on('pointerup', function () { sfx('pop'); s.tweens.add({ targets: c.hopper, y: -50, duration: 220, yoyo: true }); line.setText(GUEST[L][1]); speak(GUEST[L][1], gPitch(L)); });
       var ok = mAdd(s.add.rectangle(GW / 2, 1140, 300, 96, 0x2f9a4a).setStrokeStyle(6, 0xffffff).setInteractive(), 1006); mAdd(txt(s, GW / 2, 1140, 'Hurra!', 44, '#ffffff'), 1007);
       ok.on('pointerup', function () { closeModal(); if (finale && H.xParade) H.xParade(); else if (H.xGuestVisit) s.time.delayedCall(1500, function () { H.xGuestVisit(L); }); });
     }
     box.on('pointerup', function () { if (done) return; taps++; sfx('pop'); sparks(s, GW / 2, 720, 6); s.tweens.add({ targets: box, scaleY: box.scaleY * 0.85, duration: 90, yoyo: true }); if (taps >= 3) burst(); });
   }
   function hatsReveal(s) {
-    overlay(s); mAdd(txt(s, GW / 2, 330, 'Czapki Mikołaja!', 64, '#ffffff', '#c8203a'), 1003);
+    overlay(s); mAdd(txt(s, GW / 2, 330, 'Czapki Mikołaja!', 64, '#ffffff', '#c8203a'), 1003); speak('Czapki Mikołaja! Dzisiaj wszystkie kotki je noszą!');
     mAdd(txt(s, GW / 2, 410, 'Dzisiaj wszystkie kotki je noszą! 🎅', 32, '#fff3a8'), 1003);
     for (var k = 0; k < 16; k++) (function (k) { var h = mAdd(s.add.image(Phaser.Math.Between(60, 660), -80, 'toyCrown'), 1004); h.setScale(Phaser.Math.FloatBetween(0.5, 1) * 110 / h.width).setAngle(Phaser.Math.Between(-30, 30));
       s.tweens.add({ targets: h, y: Phaser.Math.Between(500, 1050), angle: h.angle + Phaser.Math.Between(-90, 90), delay: k * 140, duration: 1300, ease: 'Bounce.easeOut' }); })(k);
@@ -3266,7 +3269,7 @@
   }
   function giftRain(s) {   // 15 sekund łapania spadających prezentów
     overlay(s); var got = 0, left = 15, over = false;
-    mAdd(txt(s, GW / 2, 200, 'Deszcz prezentów!', 60, '#ffffff', '#c8203a'), 1003); var info = mAdd(txt(s, GW / 2, 275, 'Łap prezenty! 🎁 0', 34, '#fff3a8'), 1003);
+    mAdd(txt(s, GW / 2, 200, 'Deszcz prezentów!', 60, '#ffffff', '#c8203a'), 1003); speak('Deszcz prezentów! Łap prezenty!'); var info = mAdd(txt(s, GW / 2, 275, 'Łap prezenty! 🎁 0', 34, '#fff3a8'), 1003);
     var tt = mAdd(txt(s, GW / 2, 330, '15', 34, '#ffffff'), 1003); xSnowFx(s, 1002, 260);
     var E = ['🎁', '🎁', '🍬', '⭐', '🔔', '🍪'];
     var ev = s.time.addEvent({ delay: 420, loop: true, callback: function () { if (over) return;
@@ -3275,7 +3278,7 @@
       e.on('pointerdown', function () { if (over || !e.active) return; tw.remove(); got++; gems += 3; sfx('pop'); sparks(s, e.x, e.y, 8); floatText(s, e.x, e.y - 40, '+3 💎', '#9fe8ff', '#2a4fb0', 30, 700); info.setText('Łap prezenty! 🎁 ' + got); e.destroy(); updateHUD(); });
     } }); modalObjs.push({ scene: s, destroy: function () { ev.remove(false); } });
     var tick = s.time.addEvent({ delay: 1000, repeat: 14, callback: function () { left--; tt.setText('' + left); if (left <= 0) end(); } }); modalObjs.push({ scene: s, destroy: function () { tick.remove(false); } });
-    function end() { over = true; saveGame(); bells(); confetti(s); mAdd(txt(s, GW / 2, 640, 'Brawo! Złapane: ' + got, 52, '#ffffff', '#c8203a'), 1006); mAdd(txt(s, GW / 2, 720, '+' + got * 3 + ' 💎', 60, '#9fe8ff', '#2a4fb0'), 1006);
+    function end() { over = true; saveGame(); bells(); confetti(s); mAdd(txt(s, GW / 2, 640, 'Brawo! Złapane: ' + got, 52, '#ffffff', '#c8203a'), 1006); speak('Brawo, Leia! Złapałaś ' + got + ' prezentów!'); mAdd(txt(s, GW / 2, 720, '+' + got * 3 + ' 💎', 60, '#9fe8ff', '#2a4fb0'), 1006);
       var ok = mAdd(s.add.rectangle(GW / 2, 1140, 300, 96, 0x2f9a4a).setStrokeStyle(6, 0xffffff).setInteractive(), 1006); mAdd(txt(s, GW / 2, 1140, 'Super!', 44, '#ffffff'), 1007); ok.on('pointerup', function () { closeModal(); }); }
   }
 
@@ -3618,6 +3621,8 @@
     if (modalObjs.length || (!locked && !memReady())) return; overlay(s);
     var g = mAdd(s.add.graphics(), 1001); g.fillStyle(XMAS ? 0xeef7ff : 0xfff3fb, 1).fillRoundedRect(40, 120, 640, 1000, 44); g.lineStyle(8, XMAS ? 0xe0343f : 0xffc4dd, 1).strokeRoundedRect(40, 120, 640, 1000, 44);
     if (XMAS) { for (var gx = 64; gx <= 656; gx += 12) g.fillStyle((gx / 12 | 0) % 2 ? 0x2f8f4e : 0x3fae5e, 1).fillCircle(gx, 126 + Math.sin(gx / 40) * 5, 11); xSnowFx(s, 1002, 420); }
+    if (XMAS) { speak('Świąteczne pary! Znajdź dwa takie same obrazki!'); var mb = []; for (var bk = 0; bk < 13; bk++) mb.push(mAdd(s.add.ellipse(80 + bk * 47, 140 + Math.sin((80 + bk * 47) / 40) * 5, 12, 17, [0xff4a5a, 0xffd23f, 0x3ecf6b, 0x3fa7ff, 0xff8fd0][bk % 5]), 1003)); s.tweens.add({ targets: mb, alpha: { from: 1, to: 0.35 }, duration: 520, yoyo: true, repeat: -1, delay: function (t, k, v, i) { return (i % 3) * 260; } });
+      [[92, 1050, '🎄'], [628, 1050, '⛄']].forEach(function (q) { mAdd(txt(s, q[0], q[1], q[2], 60, '#000000'), 1002); }); }
     mAdd(txt(s, GW / 2, 195, XMAS ? 'Świąteczne pary!' : 'Znajdź pary!', 58, XMAS ? '#c8203a' : '#5a3d5c'), 1002); mAdd(txt(s, GW / 2, 255, 'Dotknij kart i znajdź takie same', 26, '#8a6f8c'), 1002);
     var ids = []; MEM_EMOJI.forEach(function (e, i) { ids.push(i, i); }); Phaser.Utils.Array.Shuffle(ids);
     var cards = [], first = null, busy = false, found = 0, won = false;
@@ -3644,7 +3649,7 @@
             a.st = b.st = 2; found++; sparks(s, a.c.x, a.c.y, 6); sparks(s, b.c.x, b.c.y, 6);
             [a, b].forEach(function (k) { k.front.lineStyle(8, 0x3ecf6b, 1).strokeRoundedRect(-65, -85, 130, 170, 22); s.tweens.add({ targets: k.c, scale: 1.12, duration: 160, yoyo: true }); });
             if (found >= MEM_EMOJI.length) {
-              won = true; confetti(s); mAdd(txt(s, GW / 2, 640, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); var t = modalObjs[modalObjs.length - 1]; s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+              won = true; confetti(s); mAdd(txt(s, GW / 2, 640, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); var t = modalObjs[modalObjs.length - 1]; s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
               mAdd(txt(s, GW / 2, 750, '+' + MEM_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1010);
               s.time.delayedCall(2200, function () { if (!a.c.scene) return; closeModal(); gems += MEM_GEMS; flyGems(s, GW / 2, 600, MEM_GEMS, MEM_GEMS); updateHUD(); saveGame(); });
             } else busy = false;
@@ -4201,6 +4206,7 @@
     function add(o, d) { o.setDepth(d || 1002); mgObjs.push(o); modalObjs.push(o); return o; }
     var g = add(s.add.graphics(), 1001); g.fillStyle(XMAS ? 0xfff8ee : 0xfff7fb, 1).fillRoundedRect(36, 230, 648, 760, 44); g.lineStyle(8, XMAS ? 0xe0343f : 0xe2c4ff, 1).strokeRoundedRect(36, 230, 648, 760, 44);
     if (XMAS) { for (var gx = 60; gx <= 660; gx += 12) g.fillStyle((gx / 12 | 0) % 2 ? 0x2f8f4e : 0x3fae5e, 1).fillCircle(gx, 236 + Math.sin(gx / 40) * 5, 11); [[90, '🎄'], [630, '🎁']].forEach(function (q) { add(txt(s, q[0], 295, q[1], 44, '#000000')); }); }
+    if (XMAS) speak('Świąteczne minigry! Wybierz zabawę!');
     add(txt(s, GW / 2, 295, XMAS ? 'Świąteczne minigry' : 'Minigry', XMAS ? 46 : 56, XMAS ? '#c8203a' : '#5a3d5c'));
     var cg = add(s.add.graphics());
     function card(cx, title, ready, nextFn, reward, onPlay, preview) {   // Etap 29: trzy karty (szer. 200)
@@ -4302,7 +4308,8 @@
     function nearest(list, t, r, skip) { var best = null, bd = r; list.forEach(function (o) { if (skip(o)) return; var d = DT(t, o.x, o.y); if (d < bd) { bd = d; best = o; } }); return best; }
     function tool(o) { if (V.tool) killDestroy(V.tool); V.tool = A(o, 1010); V.toolHome = { x: GW / 2, y: 1150 }; o.setPosition(GW / 2, 1150).setScale(0); s.tweens.add({ targets: o, scale: 1, duration: 300, ease: 'Back.easeOut' }); return o; }
     function emo(e, sz) { return txt(s, 0, 0, e, sz || 84, '#000000').setOrigin(0.5, 0.85); }
-    function say(t) { hint.setText(t).setScale(0.8); s.tweens.add({ targets: hint, scale: 1, duration: 260, ease: 'Back.easeOut' }); }
+    var lastSaid = '';
+    function say(t) { hint.setText(t).setScale(0.8); s.tweens.add({ targets: hint, scale: 1, duration: 260, ease: 'Back.easeOut' }); var base = String(t).replace(/\s*\d+\s*\/\s*\d+\s*$/, ''); if (base !== lastSaid) { lastSaid = base; speak(base); } }
     function clearPhase() { V.tick = V.move = V.up = V.downF = null; objs.forEach(killDestroy); objs = []; }
     function next(fn, ms) { V.tick = V.move = V.up = V.downF = null; s.time.delayedCall(ms || 700, function () { if (!V.done) fn(); }); }
     function cheer(x, y, n) { for (var k = 0; k < (n || 8); k++) { var h = A(txt(s, x + R(-40, 40), y, k % 2 ? '💖' : '✨', R(26, 40), '#000000'), 1008); s.tweens.add({ targets: h, y: y - R(90, 180), x: h.x + R(-50, 50), alpha: 0, duration: R(700, 1100), onComplete: function (tw, tg) { tg[0].destroy(); } }); } }
@@ -4643,7 +4650,7 @@
       var hearts = s.time.addEvent({ delay: 120, repeat: 20, callback: function () { if (!cat.outer.scene) return; cheer(mouth.x, by(0.15), 1); } });
       s.tweens.add({ targets: cat.outer, angle: { from: -3, to: 3 }, duration: 200, yoyo: true, repeat: 6 });
       confetti(s); sfx('newcat');
-      var t1 = A(txt(s, GW / 2, 980, 'Brawo, Leia!', 84, '#ffffff', '#2fae7a'), 1013).setScale(0); s.tweens.add({ targets: t1, scale: 1, duration: 500, ease: 'Back.easeOut' });
+      var t1 = A(txt(s, GW / 2, 980, brawo(), 84, '#ffffff', '#2fae7a'), 1013).setScale(0); s.tweens.add({ targets: t1, scale: 1, duration: 500, ease: 'Back.easeOut' });
       if (locked) A(txt(s, GW / 2, 1090, '+' + VET_GEMS + ' 💎', 74, '#9fe8ff', '#2a4fb0'), 1013);
       s.time.delayedCall(3200, function () { if (!t1.scene) return; hearts.remove(); closeModal(); if (locked) { gems += VET_GEMS; flyGems(s, GW / 2, 600, VET_GEMS, VET_GEMS); } updateHUD(); saveGame(); });
     }
@@ -5135,7 +5142,7 @@
   }
   function mazeWin(s) {
     var m = MZ; if (!m || m.done) return; m.done = true; m.drag = false; m.cat.outer.setPosition(m.bowl.x - 4, m.bowl.y + 4); confetti(s); sparks(s, m.bowl.x, m.bowl.y, 14);
-    var t = mAdd(txt(s, GW / 2, 560, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    var t = mAdd(txt(s, GW / 2, 560, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 670, '+' + MAZE_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1010);
     s.time.delayedCall(2200, function () { if (!m.cat.outer.scene) return; closeModal(); MZ = null; gems += MAZE_GEMS; flyGems(s, GW / 2, 600, MAZE_GEMS, MAZE_GEMS); updateHUD(); saveGame(); });
   }
@@ -5167,6 +5174,7 @@
   function openMaze(s, free, pick) {   // free = blokada już zapisana przez mgLock; pick = wybrany kotek {l, sec}
     if (modalObjs.length || (!free && !mazeReady())) return; overlay(s);
     var g = mAdd(s.add.graphics(), 1001); g.fillStyle(XMAS ? 0xeef7ff : 0xfff3fb, 1).fillRoundedRect(20, 100, 680, 1060, 44); g.lineStyle(8, XMAS ? 0xe0343f : 0xffc4dd, 1).strokeRoundedRect(20, 100, 680, 1060, 44); if (XMAS) xSnowFx(s, 1003, 500);
+    if (XMAS) speak('Zaprowadź kotka do prezentu! Przeciągaj go palcem.');
     mAdd(txt(s, GW / 2 - 20, 165, XMAS ? 'Zaprowadź do prezentu!' : 'Zaprowadź kotka do miski!', 38, XMAS ? '#c8203a' : '#5a3d5c'), 1002); mAdd(txt(s, GW / 2, 225, 'Uważaj na ślepe zaułki – przeciągaj kotka palcem', 24, '#8a6f8c'), 1002);
     var mz = genMaze(), floor, path;
     if (mz) { floor = mz.floor; path = mz.path; } else { floor = []; path = []; for (var yy = 0; yy < MZ_R; yy++) { floor.push([]); for (var xx = 0; xx < MZ_C; xx++) floor[yy].push(false); } for (yy = 0; yy < MZ_R; yy++) path.push([0, yy]); for (xx = 1; xx < MZ_C; xx++) path.push([xx, MZ_R - 1]); path.forEach(function (p) { floor[p[1]][p[0]] = true; }); }
@@ -5183,7 +5191,7 @@
     }
     var st = path[0], en = path[path.length - 1], sx0 = MZ_X + (st[0] + 0.5) * T, sy0 = MZ_Y + (st[1] + 0.5) * T, bx0 = MZ_X + (en[0] + 0.5) * T, by0 = MZ_Y + (en[1] + 0.5) * T;
     var bowl = mAdd(s.add.image(bx0, by0 + 4, XMAS && s.textures.exists('crate') ? 'crate' : 'bowl'), 1004); bowl.setScale(66 / bowl.width); s.tweens.add({ targets: bowl, scale: bowl.scale * 1.07, duration: 600, yoyo: true, repeat: -1 });
-    var cat = pick ? buildCat(s, pick.l, { anim: true, secret: pick.sec }) : buildCat(s, 1, { anim: true }); cat.outer.setScale(0.42).setPosition(sx0, sy0 + 9); mAdd(cat.outer, 1005);
+    var cat = pick ? buildCat(s, pick.l, { anim: true, secret: pick.sec }) : buildCat(s, 1, { anim: true }); cat.outer.setScale(0.42).setPosition(sx0, sy0 + 9); mAdd(cat.outer, 1005); xHatOn(cat);
     MZ = { s: s, cat: cat, floor: floor, x: sx0, y: sy0, bowl: { x: bx0, y: by0 }, drag: false, done: false, fx: 0, fy: 0, ox: 0, oy: 0 };
     var hand = mAdd(txt(s, sx0 + 26, sy0 + 38, '👆', 36), 1006); s.tweens.add({ targets: hand, y: hand.y + 12, duration: 500, yoyo: true, repeat: -1 }); MZ.hand = hand;
     var zone = mAdd(s.add.zone(GW / 2, MZ_Y + MZ_R * T / 2, MZ_C * T + 100, MZ_R * T + 100).setInteractive(), 1007);
@@ -5210,7 +5218,7 @@
     if (BUB !== m || m.done) return; if (m.spawned >= BUB_TOTAL) { bubCheckEnd(m); return; } var s = m.s, used = m.list.map(function (b) { return b.lane; }), free = BUB_LANES.map(function (x, i) { return i; }).filter(function (i) { return used.indexOf(i) < 0; });
     if (!free.length || m.list.length >= 5) return;
     var lane = free[Phaser.Math.Between(0, free.length - 1)], x0 = BUB_LANES[lane], lvls = Object.keys(discovered).map(Number).filter(function (l) { return discovered[l]; }); if (!lvls.length) lvls = [1];
-    var lv = lvls[Phaser.Math.Between(0, lvls.length - 1)], cat = buildCat(s, lv, { anim: false, ignoreHidden: true }); cat.outer.setScale(0.72).setPosition(0, -18);
+    var lv = lvls[Phaser.Math.Between(0, lvls.length - 1)], cat = buildCat(s, lv, { anim: false, ignoreHidden: true }); xHatOn(cat); cat.outer.setScale(0.72).setPosition(0, -18);
     var shell = s.add.circle(0, 0, BUB_R, 0xe6f6ff, 0.42).setStrokeStyle(5, 0xffffff, 0.9), shine = s.add.ellipse(-31, -35, 28, 16, 0xffffff, 0.75).setAngle(-35), shine2 = s.add.circle(35, 30, 6, 0xffffff, 0.6);
     m.spawned++; var c = s.add.container(x0, GH + BUB_R + 20, [shell, cat.outer, shine, shine2]); mAdd(c, 1004);
     var b = { c: c, cat: cat, shell: shell, lane: lane, popped: false }; m.list.push(b);
@@ -5236,7 +5244,7 @@
   function bubDots(m) { m.dots.forEach(function (d, i) { d.setFillStyle(i < m.n ? 0xffd23f : 0xffffff, i < m.n ? 1 : 0.55); if (i === m.n - 1) m.s.tweens.add({ targets: d, scale: 1.5, duration: 160, yoyo: true }); }); m.cnt.setText(m.n + ' / ' + BUB_NEED); }
   function bubWin(m) {
     var s = m.s; m.done = true; m.spawnEv && m.spawnEv.remove(false); confetti(s); s.time.delayedCall(450, function () { if (BUB === m) confetti(s); }); blip(660, 0.2); s.time.delayedCall(150, function () { blip(880, 0.3); });
-    var t = mAdd(txt(s, GW / 2, 560, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    var t = mAdd(txt(s, GW / 2, 560, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 680, 'Przygoda krótsza o 3 godziny! ⏱', 36, '#ffffff', '#2a5a7a'), 1010);
     s.time.delayedCall(2600, function () {
       if (BUB !== m) return; var A = advSlots[m.mi]; A.bubUsed = true; A.endsAt = Math.max(Date.now(), A.endsAt - BUB_CUT_MS / ADV_SPEED); if (advDone(A)) A.ready = true;
@@ -5248,7 +5256,7 @@
     var m = BUB = { s: s, mi: mi, n: 0, spawned: 0, done: false, list: [], dots: [] };
     mAdd(s.add.rectangle(GW / 2, GH / 2, GW, GH, XMAS ? 0x2a3f7a : 0xbfe8ff), 1001); mAdd(s.add.rectangle(GW / 2, GH * 0.8, GW, GH * 0.6, XMAS ? 0x4a64a8 : 0xd9f3ff, 0.7), 1001); if (XMAS) xSnowFx(s, 1002, 300);
     mAdd(txt(s, 90, 330, '☁️', 90), 1001); mAdd(txt(s, 600, 520, '☁️', 70), 1001); mAdd(txt(s, 150, 900, '☁️', 80), 1001); mAdd(txt(s, 620, 1040, '☁️', 90), 1001);
-    mAdd(txt(s, GW / 2, 140, XMAS ? 'Śnieżne Bańki!' : 'Kocie Bańki!', 64, '#ffffff', XMAS ? '#c8203a' : '#2a5a7a'), 1011); mAdd(txt(s, GW / 2, 215, 'Złap 15 baniek (20 poleci)!', 28, XMAS ? '#ffffff' : '#2a5a7a'), 1011);
+    if (XMAS) speak('Śnieżne bańki! Złap piętnaście baniek!'); mAdd(txt(s, GW / 2, 140, XMAS ? 'Śnieżne Bańki!' : 'Kocie Bańki!', 64, '#ffffff', XMAS ? '#c8203a' : '#2a5a7a'), 1011); mAdd(txt(s, GW / 2, 215, 'Złap 15 baniek (20 poleci)!', 28, XMAS ? '#ffffff' : '#2a5a7a'), 1011);
     for (var i = 0; i < BUB_NEED; i++) { var d = s.add.circle(138 + i * 32, 285, 11, 0xffffff, 0.55).setStrokeStyle(3, 0x2a5a7a); mAdd(d, 1011); m.dots.push(d); }
     m.cnt = mAdd(txt(s, GW / 2, 335, '0 / ' + BUB_NEED, 30, XMAS ? '#ffffff' : '#2a5a7a'), 1011);
     m.em = s.add.particles(0, 0, 'fxSpark', { lifespan: 700, speed: { min: 100, max: 320 }, scale: { start: 0.7, end: 0 }, alpha: { start: 1, end: 0 }, blendMode: 'ADD', emitting: false }).setDepth(1012); modalObjs.push(m.em);
@@ -5313,6 +5321,20 @@
       src.connect(fl); fl.connect(g); g.connect(H.musicBus || AUC.destination); src.start(t); src.stop(t + dur + 0.02); } catch (e) { }
   }
   function sfx(n, p) { if (!muted && SFX[n]) SFX[n](p); }
+  // Etap 63f: postacie MÓWIĄ (synteza mowy telefonu, polski głos) – Leia jeszcze słabo czyta
+  var PL_VOICE = null;
+  function plVoice() { try { if (!PL_VOICE) { var vs = window.speechSynthesis.getVoices() || []; PL_VOICE = vs.filter(function (v) { return /^pl/i.test(v.lang) && /female|zosia|ewa|paulina|kobieta|google/i.test(v.name); })[0] || vs.filter(function (v) { return /^pl/i.test(v.lang); })[0] || null; } } catch (e) { } return PL_VOICE; }
+  try { if (window.speechSynthesis) { window.speechSynthesis.onvoiceschanged = function () { PL_VOICE = null; plVoice(); }; plVoice(); } } catch (e) { }
+  function speak(str, pitch, rate) {
+    if (muted || !window.speechSynthesis || !str) return;
+    try { var t = String(str).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}️‍]/gu, '').replace(/\s*\d+\s*\/\s*\d+\s*$/, '').replace(/\s+/g, ' ').trim(); if (!t) return;
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'pl-PL'; var v = plVoice(); if (v) u.voice = v; u.pitch = pitch || 1.3; u.rate = rate || 0.95; u.volume = 1;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { }
+  }
+  function brawo() { if (XMAS) speak('Brawo, Leia! Wesołych Świąt!', 1.3); else speak('Brawo, Leia!', 1.3); return XMAS ? 'Brawo, Leia! 🎄' : 'Brawo, Leia!'; }
+  function xHatOn(cat) {   // czapka Mikołaja na kotku w minigrach (święta)
+    if (!XMAS || !cat || cat.level >= 73 || !cat.outer || !cat.outer.scene) return; try { var sp = crownSpot(cat), im = cat.outer.scene.add.image(sp.x, sp.y, 'toyCrown'); im.setOrigin(0.5, 1).setScale(sp.w / im.width); cat.inner.add(im); } catch (e) { }
+  }
   function setMuted(v) { muted = !!v; try { if (muted) window.localStorage.setItem(MUTE_KEY, '1'); else window.localStorage.removeItem(MUTE_KEY); } catch (e) { } if (!muted) sfx('equip'); }
   function blip(f, d, t) { if (muted) return; try { AUC = AUC || new (window.AudioContext || window.webkitAudioContext)(); var o = AUC.createOscillator(), g = AUC.createGain(); o.type = t || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.1, AUC.currentTime); g.gain.exponentialRampToValueAtTime(0.001, AUC.currentTime + d); o.connect(g); g.connect(AUC.destination); o.start(); o.stop(AUC.currentTime + d); } catch (e) { } }
   function m3px(c) { return M3_X + (c + 0.5) * M3_TS; } function m3py(r) { return M3_Y + (r + 0.5) * M3_TS; }
@@ -5416,7 +5438,7 @@
   }
   function m3Win(m) {
     var s = m.s; m.done = true; confetti(s); blip(660, 0.2); s.time.delayedCall(150, function () { blip(880, 0.3); });
-    var t = mAdd(txt(s, GW / 2, 560, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    var t = mAdd(txt(s, GW / 2, 560, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 670, '+' + M3_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1010);
     s.time.delayedCall(2300, function () { if (M3 !== m) return; closeModal(); M3 = null; gems += M3_GEMS; flyGems(s, GW / 2, 600, M3_GEMS, M3_GEMS); updateHUD(); saveGame(); });
   }
@@ -5500,7 +5522,7 @@
   function fnCleanup() { var m = FN; if (m) { m.spawnEv && m.spawnEv.remove(false); m.s.events.off('update', m.upd); } FN = null; closeModal(); }
   function fnWin(m) {
     var s = m.s; m.done = true; m.spawnEv && m.spawnEv.remove(false); confetti(s); blip(660, 0.2); s.time.delayedCall(150, function () { blip(880, 0.3); });
-    var t = mAdd(txt(s, GW / 2, 560, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    var t = mAdd(txt(s, GW / 2, 560, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 670, '+' + FN_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1010);
     s.time.delayedCall(2300, function () { if (FN !== m) return; fnCleanup(); gems += FN_GEMS; flyGems(s, GW / 2, 600, FN_GEMS, FN_GEMS); updateHUD(); saveGame(); });
   }
@@ -5509,6 +5531,7 @@
     var m = FN = { s: s, n: 0, hits: 0, fruits: [], parts: [], trail: [], done: false, down: false, last: null };
     mAdd(s.add.rectangle(GW / 2, GH / 2, GW, GH, XMAS ? 0x1c2c5e : 0xffe3b8), 1001); mAdd(s.add.rectangle(GW / 2, GH - 160, GW, 320, XMAS ? 0xeaf4ff : 0xf7c98b, XMAS ? 1 : 0.8), 1001);
     if (XMAS) { var sg = mAdd(s.add.graphics(), 1001); for (var sx = -20; sx < GW + 40; sx += 60) sg.fillStyle(0xeaf4ff, 1).fillCircle(sx, GH - 320, 44); [[80, 'n'], [640, 'm']].forEach(function (q) { var tg = sg, x = q[0], y = GH - 300; tg.fillStyle(0x1f6a36, 1).fillTriangle(x - 50, y, x + 50, y, x, y - 130); tg.fillStyle(0xffffff, 1).fillTriangle(x - 16, y - 82, x + 16, y - 82, x, y - 130); }); xSnowFx(s, 1002, 300); }
+    if (XMAS) speak('Ciachanie słodyczy! Przeciągnij palcem przez słodycze!');
     mAdd(txt(s, 330, 140, XMAS ? 'Ciachanie słodyczy!' : 'Ciachanie owoców!', 50, '#ffffff', XMAS ? '#c8203a' : '#c9682a'), 1011); mAdd(txt(s, GW / 2, 215, XMAS ? 'Przeciągnij palcem przez słodycze!' : 'Przeciągnij palcem przez owoce!', 28, XMAS ? '#ffffff' : '#8a4b2d'), 1011);
     var pg = mAdd(s.add.graphics(), 1011); pg.fillStyle(0xe8cfa6, 1).fillRoundedRect(110, 266, 500, 40, 20); m.bar = mAdd(s.add.graphics(), 1012); m.cnt = mAdd(txt(s, GW / 2, 286, '0 / ' + FN_GOAL, 24, '#ffffff', '#c9682a'), 1013);
     m.em = s.add.particles(0, 0, 'fxSpark', { lifespan: 650, speed: { min: 120, max: 360 }, scale: { start: 0.8, end: 0 }, alpha: { start: 1, end: 0 }, gravityY: 500, emitting: false }).setDepth(1009); modalObjs.push(m.em);
@@ -5608,7 +5631,7 @@
     if (p.used >= p.total) { p.done = true; s.time.delayedCall(500, function () { peelLose(s); }); }
   }
   function peelWin(s) {
-    if (!PL) return; confetti(s); var t = mAdd(txt(s, GW / 2, 560, 'Brawo, Leia!', 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
+    if (!PL) return; confetti(s); var t = mAdd(txt(s, GW / 2, 560, brawo(), 84, '#ffffff', '#e0529c'), 1010).setScale(0); s.tweens.add({ targets: t, scale: 1, duration: 450, ease: 'Back.easeOut' });
     mAdd(txt(s, GW / 2, 670, '+' + PEEL_GEMS + ' 💎', 70, '#9fe8ff', '#2a4fb0'), 1010);
     s.time.delayedCall(2200, function () { if (!t.scene) return; closeModal(); PL = null; gems += PEEL_GEMS; flyGems(s, GW / 2, 600, PEEL_GEMS, PEEL_GEMS); updateHUD(); saveGame(); });
   }
@@ -5737,7 +5760,7 @@
   });
 
   // Etap 42b: grafiki SVG rysowane na canvas przed startem (bez XHR na blob: – nie działało w niektórych przeglądarkach)
-  var PRESVG = {}, SVGFAIL = 0, IMG_EXT = '.png', ASSET_V = /*ASSETV*/'15964859', BUILD_ID = /*BUILDID*/'02.12 17:45'; try { var _d = new Date(), _x = (_d.getMonth() === 10 && _d.getDate() >= 20) || _d.getMonth() === 11 || (_d.getMonth() === 0 && _d.getDate() <= 6); document.getElementById('ccVer').textContent = (_x ? '🎄 Wesołych Świąt! 🎅  ·  ' : '') + 'wersja ' + BUILD_ID; } catch (e) { }
+  var PRESVG = {}, SVGFAIL = 0, IMG_EXT = '.png', ASSET_V = /*ASSETV*/'15964859', BUILD_ID = /*BUILDID*/'02.12 17:49'; try { var _d = new Date(), _x = (_d.getMonth() === 10 && _d.getDate() >= 20) || _d.getMonth() === 11 || (_d.getMonth() === 0 && _d.getDate() <= 6); document.getElementById('ccVer').textContent = (_x ? '🎄 Wesołych Świąt! 🎅  ·  ' : '') + 'wersja ' + BUILD_ID; } catch (e) { }
   function imgUrl(f) { return f.replace(/\.png$/, IMG_EXT) + (ASSET_V !== 'dev' ? '?v=' + ASSET_V : ''); }   // Etap 43: grafiki jako WebP (5× mniejsze), PNG gdy przeglądarka nie umie
   var PREIMG = {};
   function preImgs() {   // Etap 43: grafiki kotów pobierają się i dekodują od razu, równolegle z resztą startu (atlas, zapis online, uruchamianie Phasera)

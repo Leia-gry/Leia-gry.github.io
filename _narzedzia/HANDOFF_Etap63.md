@@ -36,3 +36,8 @@
 - Zamiast emoji-elfa: rysowany elfik z filcu (zielony strój, biały kołnierz i rękawiczki, czapka z pomponem, brązowe włoski, niebieskie oczy) – tekstury `xElfDoll` + `xElfArm` (machająca rączka).
 - Pojawia się co 50–100 s przy lewej/prawej krawędzi, macha; dotknięty macha, podskakuje, serduszka i dymek: najpierw „Hej kochana Leia! 💚”, potem „Kocham Cię! ❤️”, dalej losowo (ELF_LINES). Pierwsze dotknięcie w wizycie = +5💎. Odchodzi z „Pa pa, Leia! 👋”.
 - 63e: elfik przerysowany wg rysunku od taty (wysoka czapka z pomponem, kołnierz w gwiazdę, długie nogi); generator `_narzedzia/elf2.py`.
+
+## Etap 63f (02.12.2026) – postacie mówią + minigry bardziej świąteczne
+- `speak(tekst, pitch, rate)` – głos telefonu (Web Speech API, pl-PL), emoji i liczniki „3/5” są pomijane; nie mówi przy wyciszonych dźwiękach (`muted`).
+- Mówią: elfik (wysoki głos 1.6), goście z kalendarza (Mikołaj niski), kalendarz, czapki, deszcz prezentów, menu minigier i wstęp każdej minigry, wszystkie „Brawo, Leia!” (`brawo()`), podpowiedzi weterynarza (każda nowa).
+- Minigry: kotki w Tańcu, Labiryncie i Bańkach w czapkach Mikołaja (`xHatOn`), w Tańcu choinki i migające lampki, w Memory migające lampki na girlandzie, choinka i bałwanek.
